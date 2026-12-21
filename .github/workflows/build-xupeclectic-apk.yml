@@ -15,7 +15,7 @@ on:
         default: '1'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android-apk:
@@ -91,3 +91,18 @@ jobs:
           path: dist/*.apk
           retention-days: 30
           if-no-files-found: error
+
+      - name: Publish direct APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION_NAME="${{ github.event.inputs.version_name || '1.0.0' }}"
+          TAG="v${VERSION_NAME}"
+          APK_FILE="dist/XupEclectic-v${VERSION_NAME}-android.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" --clobber
+          else
+            gh release create "$TAG" "$APK_FILE" \
+              --title "XupEclectic Android v${VERSION_NAME}" \
+              --notes "Instalador XupEclectic para Android (basado en Apps2Samsung v3.3.1 GPL-3.0). Descarga el archivo .apk directo en tu celular."
+          fi
