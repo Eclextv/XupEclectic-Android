@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:l="clr-namespace:Apps2Samsung.Mobile.Localization"
+             xmlns:controls="clr-namespace:Apps2Samsung.Mobile.Controls"
+             xmlns:shapes="clr-namespace:Microsoft.Maui.Controls.Shapes;assembly=Microsoft.Maui.Controls"
+             x:Class="Apps2Samsung.Mobile.Pages.InstallerPage"
+             Title="XupEclectic"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource BgColor}">
+
+    <!-- The Install screen (#755): the top bar (logo, the TV with ▾, ⋯), the TV card, then the
+         catalog as a grouped list with search, one short group per category. A row opens the app
+         sheet; "Your own package" takes a .wgt / .tpk from the phone. Every colour is a design token. -->
+    <Grid RowDefinitions="Auto,*">
+        <controls:TopBarView x:Name="TopBar" Grid.Row="0" ShowLogo="True" TvTitle="True" Action="More"
+                             TitleTapped="OnChangeTvClicked" MoreTapped="OnMoreClicked" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,4,16,20" Spacing="14">
+
+                <!-- The TV: name, model + IP, an LED with the status line. What to do with it sits in
+                     the top bar now (▾ picks another, ⋯ has Rescan / TV information / Toolbox). -->
+                <controls:TvCardView x:Name="TvCard" />
+
+                <!-- The TV in use refuses this phone and another one is ready (#1079, mockup C): one tap switches. -->
+                <Border x:Name="OtherTvRow" IsVisible="False" Padding="14,12" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                        BackgroundColor="{DynamicResource SurfaceColor}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOtherTvRowTapped" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" MinimumHeightRequest="28">
+                        <BoxView WidthRequest="9" HeightRequest="9" CornerRadius="5" VerticalOptions="Center" Color="{DynamicResource OkColor}" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                            <Label x:Name="OtherTvLabel" FontSize="15" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                            <Label Text="{l:Localize lblOtherTvUse}" FontSize="13" TextColor="{DynamicResource MutedColor}" />
+                        </VerticalStackLayout>
+                        <shapes:Path Grid.Column="2" Data="M1,1 L7,6.5 L1,12" Stroke="{DynamicResource InkBrush}" StrokeThickness="2"
+                                     Opacity="0.35" WidthRequest="8" HeightRequest="13" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- How many apps had an update when On the TV last read this TV (#1067); opens On the TV. -->
+                <Border x:Name="UpdatesRow" IsVisible="False" Padding="14,12" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                        BackgroundColor="{DynamicResource OkSoftColor}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUpdatesRowTapped" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <shapes:Path Data="M12,4 L12,15 M7,10 L12,15 L17,10 M5,20 L19,20" Stroke="{DynamicResource OkBrush}" StrokeThickness="2.2"
+                                     StrokeLineCap="Round" StrokeLineJoin="Round" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
+                        <Label x:Name="UpdatesRowLabel" Grid.Column="1" FontSize="15" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{l:Localize lblUpdateAll}" FontSize="14" FontAttributes="Bold"
+                               TextColor="{DynamicResource OkColor}" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- 13 May: the app's birthday, until its cross is tapped (hidden for that year). -->
+                <Border x:Name="BirthdayRow" IsVisible="False" Padding="14,6,0,6" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                        BackgroundColor="{DynamicResource AccentSoftColor}">
+                    <Grid ColumnDefinitions="Auto,*,44" ColumnSpacing="10">
+                        <shapes:Path Data="M4,20 L20,20 L20,13 A2,2 0 0 0 18,11 L6,11 A2,2 0 0 0 4,13 Z M4,16 L20,16 M9,11 L9,8 M15,11 L15,8 M9,4.5 L9,5 M15,4.5 L15,5"
+                                     Stroke="{DynamicResource AccentBrush}" StrokeThickness="2"
+                                     StrokeLineCap="Round" StrokeLineJoin="Round" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="0,6" VerticalOptions="Center">
+                            <Label x:Name="BirthdayRowLabel" FontSize="15" FontAttributes="Bold" />
+                            <Label Text="{l:Localize lblBirthdayHint}" FontSize="13" TextColor="{DynamicResource MutedColor}" />
+                        </VerticalStackLayout>
+                        <Grid Grid.Column="2" MinimumHeightRequest="44" SemanticProperties.Description="{l:Localize lblBirthdayDismiss}">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnBirthdayDismissTapped" />
+                            </Grid.GestureRecognizers>
+                            <shapes:Path Data="M2,2 L12,12 M12,2 L2,12" Stroke="{DynamicResource MutedBrush}" StrokeThickness="2"
+                                         StrokeLineCap="Round" WidthRequest="14" HeightRequest="14"
+                                         HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- No TV after a scan: what to check, and the two ways forward. -->
+                <Border x:Name="NoTvCard" IsVisible="False" Padding="16,20" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{DynamicResource SurfaceColor}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="NoTvTitle" Text="{l:Localize lblNoTvYetTitle}" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label x:Name="NoTvHint" Text="{l:Localize lblNoTvYetHint}" FontSize="13" TextColor="{DynamicResource MutedColor}"
+                               HorizontalTextAlignment="Center" />
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,4,0,0">
+                            <Button Text="{l:Localize lblRescan}" Clicked="OnNoTvRescanClicked" HeightRequest="40" CornerRadius="20"
+                                    Padding="16,0" FontAttributes="Bold" BackgroundColor="{DynamicResource AccentColor}"
+                                    TextColor="{DynamicResource OnAccentColor}" />
+                            <Button x:Name="NoTvAddBtn" Text="{l:Localize lblAddTvByIp}" Clicked="OnNoTvAddClicked" HeightRequest="40" CornerRadius="20"
+                                    Padding="16,0" BackgroundColor="{DynamicResource AccentSoftColor}"
+                                    TextColor="{DynamicResource AccentColor}" />
+                            <!-- Takes Add by IP's place while the OS blocks local network access (#824):
+                                 a hand-typed IP runs into the same block, Settings is where it is lifted. -->
+                            <Button x:Name="NoTvSettingsBtn" IsVisible="False" Text="{l:Localize lblOpenSettings}" Clicked="OnNoTvSettingsClicked"
+                                    HeightRequest="40" CornerRadius="20" Padding="16,0" BackgroundColor="{DynamicResource AccentSoftColor}"
+                                    TextColor="{DynamicResource AccentColor}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Xuper Eclectic 1-Click Hero Card + 2-Logo Style Selector -->
+                <Border x:Name="XuperHeroCard" Padding="16" StrokeThickness="1"
+                        Stroke="{DynamicResource HairBrush}" StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{DynamicResource SurfaceColor}">
+                    <VerticalStackLayout Spacing="14">
+                        <!-- App Header -->
+                        <Grid ColumnDefinitions="60,*" ColumnSpacing="14">
+                            <Border Grid.Column="0" WidthRequest="60" HeightRequest="60"
+                                    StrokeThickness="2" Stroke="{DynamicResource AccentBrush}"
+                                    StrokeShape="RoundRectangle 14" BackgroundColor="#060D1A">
+                                <Image x:Name="XuperHeroPreviewImg" Source="xe_logo_oscuro.png"
+                                       Aspect="AspectFill" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="Xuper Eclectic" FontSize="19" FontAttributes="Bold" />
+                                <Label Text="Universal · Tizen 3.0 a 10.0" FontSize="13"
+                                       TextColor="{DynamicResource MutedColor}" />
+                                <Label Text="v3.3.0 · Lista para instalar" FontSize="12"
+                                       FontAttributes="Bold" TextColor="{DynamicResource AccentColor}" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- 2-Logo Picker (without gender labels) -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Elige el ícono para tu TV:" FontSize="13" FontAttributes="Bold"
+                                   TextColor="{DynamicResource MutedColor}" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Border x:Name="LogoOscuroCard" Grid.Column="0" Padding="10"
+                                        StrokeThickness="2" Stroke="{DynamicResource AccentBrush}"
+                                        StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource BgColor}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnSelectLogoOscuro" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                                        <Border WidthRequest="68" HeightRequest="68" StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 12" BackgroundColor="#060D1A"
+                                                HorizontalOptions="Center">
+                                            <Image Source="xe_logo_oscuro.png" Aspect="AspectFill" />
+                                        </Border>
+                                        <Label x:Name="LogoOscuroLabel" Text="✓ Estilo Oscuro" FontSize="13"
+                                               FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border x:Name="LogoPrismaCard" Grid.Column="1" Padding="10"
+                                        StrokeThickness="1" Stroke="{DynamicResource HairBrush}"
+                                        StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource BgColor}"
+                                        Opacity="0.78">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnSelectLogoPrisma" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                                        <Border WidthRequest="68" HeightRequest="68" StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 12" BackgroundColor="#060D1A"
+                                                HorizontalOptions="Center">
+                                            <Image Source="xe_logo_prisma.png" Aspect="AspectFill" />
+                                        </Border>
+                                        <Label x:Name="LogoPrismaLabel" Text="Estilo Prisma" FontSize="13"
+                                               FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <!-- 1-Click Install CTA -->
+                        <Button x:Name="InstallXuperBtn" Text="Instalar en mi TV (1 clic)"
+                                Clicked="OnInstallXuperClicked" HeightRequest="48" CornerRadius="12"
+                                FontSize="15" FontAttributes="Bold"
+                                BackgroundColor="{DynamicResource AccentColor}"
+                                TextColor="{DynamicResource OnAccentColor}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Catalog (hidden by default for clean XupEclectic single-app experience; custom WGT kept below) -->
+                <VerticalStackLayout Spacing="10">
+                    <Border IsVisible="False" Padding="12,0" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="{DynamicResource FillColor}">
+                        <Entry x:Name="SearchEntry" Placeholder="{l:Localize lblSearchApps}" BackgroundColor="Transparent"
+                               ReturnType="Search" TextChanged="OnSearchChanged" />
+                    </Border>
+
+                    <!-- one short group per category, "Show all" expands it; a search is one flat group -->
+                    <VerticalStackLayout x:Name="CatalogList" IsVisible="False" Spacing="6" />
+
+                    <Label Text="{l:Localize lblYourOwnPackage}" Style="{StaticResource GroupTitle}" />
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource SurfaceColor}">
+                        <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="12" Padding="16,11" MinimumHeightRequest="52">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnOwnFileTapped" />
+                            </Grid.GestureRecognizers>
+                            <Border Grid.Column="0" WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 11"
+                                    BackgroundColor="{DynamicResource FillColor}">
+                                <Label Text="📁" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                                <Label Text="{l:Localize lblCustomWgt}" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                <Label Text="{l:Localize lblInstallOwnFile}" FontSize="13" TextColor="{DynamicResource MutedColor}" LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                            <shapes:Path Grid.Column="2" Data="M1,1 L7,6.5 L1,12" Stroke="{DynamicResource InkBrush}" StrokeThickness="2"
+                                         Opacity="0.35" WidthRequest="8" HeightRequest="13" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                    <Label x:Name="CatalogFoot" Style="{StaticResource Footnote}" />
+                </VerticalStackLayout>
+
+                <controls:LicenseFooter />
+                <Label x:Name="VersionLabel"
+                       HorizontalOptions="Center" FontSize="11" Opacity="0.55" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

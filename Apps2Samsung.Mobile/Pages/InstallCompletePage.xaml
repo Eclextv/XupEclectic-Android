@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:l="clr-namespace:Apps2Samsung.Mobile.Localization"
+             x:Class="Apps2Samsung.Mobile.Pages.InstallCompletePage"
+             Shell.NavBarIsVisible="False"
+             Title="{l:Localize InstallationSuccessful}"
+             BackgroundColor="{DynamicResource BgColor}">
+
+    <ScrollView VerticalOptions="Center">
+        <Grid Padding="20" VerticalOptions="Center">
+            <Border Padding="20" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Stroke="{DynamicResource HairBrush}"
+                    BackgroundColor="{DynamicResource SurfaceColor}">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Fill">
+
+                    <Label Text="✅" FontSize="38" HorizontalOptions="Center" />
+
+                    <Label x:Name="MessageLabel" FontSize="17" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" HorizontalOptions="Center" />
+
+                    <!-- Installed under another package id than its own (#1028): why, in one line. -->
+                    <Label x:Name="NoteLabel" FontSize="13" IsVisible="False"
+                           HorizontalTextAlignment="Center" HorizontalOptions="Center"
+                           TextColor="{DynamicResource MutedColor}" />
+
+                    <Label Text="Apoya a Eclex TV · Xuper Eclectic" FontSize="14" Opacity="0.85"
+                           HorizontalTextAlignment="Center" HorizontalOptions="Center" />
+
+                    <!-- Method switcher: Ko-fi (default) / Binance Pay -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,2,0,0">
+                        <Button x:Name="KofiTabBtn" Grid.Column="0" Text="Ko-fi"
+                                HeightRequest="38" CornerRadius="10" Padding="8,0"
+                                FontSize="13" FontAttributes="Bold"
+                                Clicked="OnSelectKofiTab" />
+                        <Button x:Name="BinanceTabBtn" Grid.Column="1" Text="Binance Pay"
+                                Style="{StaticResource PlainButton}"
+                                HeightRequest="38" CornerRadius="10" Padding="8,0"
+                                FontSize="13" FontAttributes="Bold"
+                                Clicked="OnSelectBinanceTab" />
+                    </Grid>
+
+                    <!-- QR code on a clean white tile -->
+                    <Border BackgroundColor="White" Padding="10" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10" HorizontalOptions="Center">
+                        <Image x:Name="QrImage" WidthRequest="176" HeightRequest="176" Aspect="AspectFit" />
+                    </Border>
+
+                    <Label x:Name="QrCaptionLabel" Text="ko-fi.com/eclex · Tarjeta / PayPal"
+                           FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource AccentColor}"
+                           HorizontalTextAlignment="Center" HorizontalOptions="Center" />
+
+                    <!-- Telegram Stars / Bot support link -->
+                    <Border Padding="12,9" StrokeThickness="1" Stroke="{DynamicResource HairBrush}"
+                            StrokeShape="RoundRectangle 10" BackgroundColor="{DynamicResource BgColor}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTelegramClicked" />
+                        </Border.GestureRecognizers>
+                        <Label Text="⭐ Estrellas de Telegram o captura en @donacion_eclextv_bot"
+                               FontSize="12" HorizontalTextAlignment="Center"
+                               TextColor="{DynamicResource MutedColor}" />
+                    </Border>
+
+                    <!-- Primary donate action + Close -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
+                        <Button x:Name="PrimaryActionBtn" Grid.Column="0" Text="Abrir Ko-fi"
+                                Padding="12,12" CornerRadius="12" HeightRequest="48"
+                                LineBreakMode="TailTruncation" Clicked="OnKoFiClicked" />
+                        <Button Grid.Column="1" Text="{l:Localize btn_Close}"
+                                Style="{StaticResource PlainButton}"
+                                Padding="12,12" CornerRadius="12" HeightRequest="48"
+                                Clicked="OnCloseClicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

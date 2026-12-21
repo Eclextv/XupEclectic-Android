@@ -1,0 +1,48 @@
+{
+  "name": "Apps2Samsung",
+  "identifier": "nl.madebypatrick.apps2samsung.source",
+  "subtitle": "Install Jellyfin and other apps on your Samsung Tizen TV from your phone.",
+  "description": "The iPhone app of Apps2Samsung, from its GitHub stable releases.",
+  "iconURL": "https://apps2samsung.com/sidestore/icon.png",
+  "website": "https://apps2samsung.com",
+  "tintColor": "10B981",
+  "featuredApps": [
+    "nl.madebypatrick.apps2samsung"
+  ],
+  "apps": [
+    {
+      "name": "Apps2Samsung",
+      "bundleIdentifier": "nl.madebypatrick.apps2samsung",
+      "developerName": "MadeByPatrick",
+      "subtitle": "Install Jellyfin and other apps on your Samsung Tizen TV from your phone.",
+      "localizedDescription": "Apps2Samsung installs Jellyfin and other web and community apps onto your Samsung Tizen TV — no PC, no Tizen Studio, and no manual sideloading.\n\nThis is the mobile (phone) installer head of Apps2Samsung. Put your TV into Developer Mode, point the app at it over your local network, sign in once with a free Samsung account to provision a signing certificate, and install.\n\nFeatures:\n\n* Finds Samsung Tizen TVs on your network, or connect directly by IP.\n* Installs Jellyfin (multiple build variants) and a catalog of community apps.\n* Give any app a custom launcher icon and a custom title.\n* Optional Jellyfin server pre-configuration: server URL, auto-login, and custom CSS.\n* Uses a free Samsung account certificate — no paid developer account required.\n\nRequirements:\n\n* A Samsung Tizen TV in Developer Mode, on the same local network as your phone.\n\nDesktop versions for Windows, macOS and Linux are also available. Apps2Samsung is free and open source (GPL-3.0).",
+      "iconURL": "https://apps2samsung.com/sidestore/icon.png",
+      "tintColor": "10B981",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "3.3.0",
+          "buildVersion": "11575",
+          "date": "2026-11-11T10:03:56Z",
+          "localizedDescription": "## 📦 v3.3.0 - 2026-11-11\n\n\n### 🐛 Bug fixes\n- fix(update): download the app's archive, not the CLI's (#1063)\n### 🌍 Translations\n- i18n: new translations from Crowdin (#1062)\n### 🔀 Other changes\n- chore: relicense to GPL-3.0-only + .mailmap (#1060)\n- Catalog: a community package's preview_image comes from catalog.json (#1061)\n- Release v3.3.0 (beta → master) (#1064)\n\n**Full Changelog**: https://github.com/Apps2Samsung/Apps2Samsung/compare/v3.2.1...v3.3.0",
+          "downloadURL": "https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v3.3.0/Apps2Samsung-v3.3.0-ios-unsigned.ipa",
+          "size": 43895685,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Apps2Samsung looks for Samsung TVs on your Wi-Fi network and talks to the TV you pick to install apps on it."
+        }
+      },
+      "version": "3.3.0",
+      "versionDate": "2026-11-11T10:03:56Z",
+      "versionDescription": "## 📦 v3.3.0 - 2026-11-11\n\n\n### 🐛 Bug fixes\n- fix(update): download the app's archive, not the CLI's (#1063)\n### 🌍 Translations\n- i18n: new translations from Crowdin (#1062)\n### 🔀 Other changes\n- chore: relicense to GPL-3.0-only + .mailmap (#1060)\n- Catalog: a community package's preview_image comes from catalog.json (#1061)\n- Release v3.3.0 (beta → master) (#1064)\n\n**Full Changelog**: https://github.com/Apps2Samsung/Apps2Samsung/compare/v3.2.1...v3.3.0",
+      "downloadURL": "https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v3.3.0/Apps2Samsung-v3.3.0-ios-unsigned.ipa",
+      "size": 43895685
+    }
+  ],
+  "news": []
+}
